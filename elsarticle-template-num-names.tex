@@ -1,0 +1,677 @@
+%% 
+%% Copyright 2007-2024 Elsevier Ltd
+%% 
+%% This file is part of the 'Elsarticle Bundle'.
+%% ---------------------------------------------
+%% 
+%% It may be distributed under the conditions of the LaTeX Project Public
+%% License, either version 1.3 of this license or (at your option) any
+%% later version.  The latest version of this license is in
+%%    http://www.latex-project.org/lppl.txt
+%% and version 1.3 or later is part of all distributions of LaTeX
+%% version 1999/12/01 or later.
+%% 
+%% The list of all files belonging to the 'Elsarticle Bundle' is
+%% given in the file `manifest.txt'.
+%% 
+%% Template article for Elsevier's document class `elsarticle'
+%% with harvard style bibliographic references
+
+% \documentclass[preprint,12pt]{elsarticle}
+\documentclass[final,3p,times,twocolumn]{elsarticle}
+\usepackage[utf8]{inputenc}
+\usepackage{multirow}
+\usepackage{lmodern}
+\usepackage{graphicx} % for \rotatebox
+\usepackage{amssymb} % for \checkmark
+\usepackage{array}
+\usepackage{rotating} % for rotating tables
+\usepackage{booktabs}
+\usepackage{float} 
+
+%% Use the option review to obtain double line spacing
+%% \documentclass[preprint,review,12pt]{elsarticle}
+
+%% Use the options 1p,twocolumn; 3p; 3p,twocolumn; 5p; or 5p,twocolumn
+%% for a journal layout:
+%% \documentclass[final,1p,times]{elsarticle}
+%% \documentclass[final,3p,times]{elsarticle}
+%% \documentclass[final,3p,times,twocolumn]{elsarticle}
+%% \documentclass[final,5p,times]{elsarticle}
+%% \documentclass[final,5p,times,twocolumn]{elsarticle}
+
+%% For including figures, graphicx.sty has been loaded in
+%% elsarticle.cls. If you prefer to use the old commands
+%% please give \usepackage{epsfig}
+
+%% The amssymb package provides various useful mathematical symbols
+\usepackage{amssymb}
+%% The amsmath package provides various useful equation environments.
+\usepackage{amsmath}
+%% The amsthm package provides extended theorem environments
+%% \usepackage{amsthm}
+
+%% The lineno packages adds line numbers. Start line numbering with
+%% \begin{linenumbers}, end it with \end{linenumbers}. Or switch it on
+%% for the whole article with \linenumbers.
+%% \usepackage{lineno}
+
+\journal{AI Open}
+
+\begin{document}
+
+\begin{frontmatter}
+
+%% Title, authors and addresses
+
+%% use the tnoteref command within \title for footnotes;
+%% use the tnotetext command for theassociated footnote;
+%% use the fnref command within \author or \affiliation for footnotes;
+%% use the fntext command for theassociated footnote;
+%% use the corref command within \author for corresponding author footnotes;
+%% use the cortext command for theassociated footnote;
+%% use the ead command for the email address,
+%% and the form \ead[url] for the home page:
+%% \title{Title\tnoteref{label1}}
+%% \tnotetext[label1]{}
+%% \author{Name\corref{cor1}\fnref{label2}}
+%% \ead{email address}
+%% \ead[url]{home page}
+%% \fntext[label2]{}
+%% \cortext[cor1]{}
+%% \affiliation{organization={},
+%%             addressline={},
+%%             city={},
+%%             postcode={},
+%%             state={},
+%%             country={}}
+%% \fntext[label3]{}
+
+\title{Dynamic Optimization Framework for Crude Oil Futures Trading with Multi-Agent Deep Reinforcement Learning} %% Article title
+
+%% use optional labels to link authors explicitly to addresses:
+%% \author[label1,label2]{}
+%% \affiliation[label1]{organization={},
+%%             addressline={},
+%%             city={},
+%%             postcode={},
+%%             state={},
+%%             country={}}
+%%
+%% \affiliation[label2]{organization={},
+%%             addressline={},
+%%             city={},
+%%             postcode={},
+%%             state={},
+%%             country={}}
+
+\author[1]{Muhammad Ryanrahmadifa}
+\ead{author1@email.com}
+\author[1]{Prof. Dr. Rajesri Govindaraju\corref{cor1}}
+\ead{author2@email.com}
+\author[1]{Dr. Ferani Eva Zulvia}
+\ead{author3@email.com}
+
+%% Author affiliations
+\affiliation[1]{organization={Department of Industrial Engineering, Faculty of Engineering, Institut Teknologi Bandung},
+            addressline={Jl. Ganesa No. 10},
+            city={Bandung},
+            postcode={40132},
+            state={West Java},
+            country={Indonesia}}
+
+%% Corresponding author
+\cortext[cor1]{Corresponding author. Tel.: +62-8131-4300-200}
+
+%% Present/permanent address footnote
+\fntext[label1]{Present address: Department of Research, New University, New City, New Country.}
+
+%% Abstract
+\begin{abstract}
+%% Text of abstract - concise and factual, stating purpose, principal results, and major conclusions
+Intelligent trading agents based on multi-agent deep reinforcement learning (MDRL) were developed with daily Brent Crude Oil Futures price data, technical, and fundamental analysis. TimesNet was used for temporal feature extraction by leveraging the fast fourier transform operation to fold 2-dimensional time-series data into 3-dimensional data, fed to the MobileNetV3 vision backbone. Two actor-critic based algorithms, A2C and PPO, and one value-based algorithm, DDQN, were used for deep reinforcement learning. Each algorithm trained three agents each with unique reward functions: risk-aversion based on Sharpe ratio, mid-term profit, and immediate profit. Hierarchical MDRL was implemented, but resulted in inferior performance. Experiments showed that the ensemble MDRL framework outperformed both the baseline Buy-and-Hold strategy and hierarchical MDRL. A2C trained with midterm profit achieved the highest yearly performance with 13.031\% return, -14.366\% maximum drawdown, 0.554 Sharpe ratio, and 0.795 Sortino ratio, showing great profitability and risk-aversion. With the agent successfully generating profits for despite the bearish nature of the market, recommendations towards the deployment of the framework was also made regarding the topic of balancing model effectivity and computational resource efficiency.
+
+\end{abstract}
+
+%%Research highlights
+\begin{highlights}
+\item Intelligent trading agents based on multi-agent deep reinforcement learning (MDRL) were developed with daily Brent Crude Oil Futures price data, technical, and fundamental analysis. TimesNet was used for temporal feature extraction by leveraging the fast fourier transform operation to fold 2-dimensional time-series data into 3-dimensional data, fed to the MobileNetV3 vision backbone. 
+\item Two actor-critic based algorithms, A2C and PPO, and one value-based algorithm, DDQN, were used for deep reinforcement learning. Each algorithm trained three agents each with unique reward functions: risk-aversion based on Sharpe ratio, mid-term profit, and immediate profit. 
+\item Experiments showed that the ensemble MDRL framework outperformed both the baseline Buy-and-Hold strategy and hierarchical MDRL. A2C trained with midterm profit achieved the highest yearly performance with 13.031\% return, -14.366\% maximum drawdown, 0.554 Sharpe ratio, and 0.795 Sortino ratio, showing great profitability and risk-aversion.
+\end{highlights}
+
+%% Keywords
+\begin{keyword}
+crude oil futures \sep trading \sep multi-agent deep reinforcement learning
+
+%% PACS codes here, in the form: \PACS code \sep code
+
+%% MSC codes here, in the form: \MSC code \sep code
+%% or \MSC[2008] code \sep code (2000 is the default)
+
+\end{keyword}
+
+%% Abbreviations footnote
+\fntext[fn1]{Abbreviations: Define non-standard abbreviations here.}
+
+\end{frontmatter}
+
+%% Add \usepackage{lineno} before \begin{document} and uncomment 
+%% following line to enable line numbers
+%% \linenumbers
+
+%% main text
+%%
+
+%% Use \section commands to start a section
+\section{Introduction}
+\label{sec:intro}
+
+Crude oil plays an important role in ensuring the continuity of a country's working system, in addition to supporting a nation's petrochemical production, the fluctuation of its price has consequences to a multitude of economic aspects such as corporate expenditures, household expenditures, and other national economy indicators. Inversely, studies have shown that there are several factors impacting fluctuations of crude oil futures price, namely political developments such as conflicts (Cai, 2019), (Zhang et al., 2024), growth of an economic power (J. Li et al., 2023), earthly conditions such as extreme weather (Y. Xu et al., 2023), other geopolitical risks (Caldara, Iacoviello, 2022a), and financial indicators such as global import and export flow (Perkins, 2024). This complex combination of parameters and their behaviors toward each other makes it vital for an investor to make accurate and timely decisions in trading crude oil futures, subject to the world's current conditions.
+
+The U.S. Energy Information Administration (EIA) assesses the various factors that may influence crude oil prices, which consists of physical market factors as well as factors related to trading and financial markets (U.S. Energy Information Administration, 2024b). Many real-world operation and control problems (Ghosh et al., 2021). 
+Finding the optimal trading policy is a problem that can be approached with a dynamic portfolio optimization model (Chan, Sircar, 2015). There are three common features of practical interests when it comes to dynamic portfolio optimization.
+\begin{itemize}
+    \item Return Predictability: The usual goals of hedge fund managers and proprietary traders are to predict future security returns and trade to profit from their predictions of future prices based on past behaviors and known future data (Chan, Sircar, 2015). The predictions are not only limited to bullish, bearish, or neutral forecasts of future returns, but will mostly also involve predictions on short and long-term expected returns (Chan, Sircar, 2015). 
+    \item Transaction Costs: Dynamic portfolio optimization will often involve frequent turnover which implies significant transaction costs, the trading costs can arise from sources ranging from the bid-offer spread or execution commissions to price impact, where the managers own trading affects the subsequent evolution of prices (Chan, Sircar, 2015). Intuitively, the investor would like to keep his portfolio close to the optimal portfolio in the absence of transaction costs; however, due to transaction costs, it may not be optimal to trade all the way to the target all the time and will require a strategy that can maximize returns with minimum transaction frequency (Chan, Sircar, 2015).
+    \item Stochastic Volatility: When studying the fluctuations of asset price data, stochastic volatility has been recognized as an important factor of asset price modeling because it is seen as an explanation of several well-known empirical findings such as volatility smile and volatility clustering (Chan, Sircar, 2015).
+\end{itemize}
+
+Hypothetically, having an intelligent agent with an optimal policy for crude oil trading, judge and make trading decisions based on both quantitative and relevant fundamental data would lead to more efficient and improved results. Deep reinforcement learning (DRL) is a field of AI that operates on the principles of a Markov decision process (MDP), which signifies long-term results of a decision taken at a specific time. Reinforcement learning has successfully been used for data-driven decision-making in an uncertain environment and has been applied in many real-world operation and control problems (Ghosh et al., 2021). 
+
+This research project will explore the approach of training an intelligent agent using multi-agent deep reinforcement learning (MDRL), comparing both the ensemble and the hierarchical approach, in making crude oil futures trading decisions based on historical data of brent crude oil futures open, high, low, closing prices, and trading volume (OHLCV), fundamental analysis based on news data, and technical indicators for technical analysis extraction to optimize crude oil futures trading decisions. 
+
+\section{Literature Review}
+\label{sec:litreview}
+
+Crude oil is the unrefined liquid that is pumped out of oil reserves located hundreds of meters below the earth's surface. Through the refining process, crude oil is turned into various products which are fundamental to every economy and cannot be replaced. Due to the world's dependence on said products, its prices significantly influence the global economy and security. Crude oil also accounts for a sizable percentage of exports for certain countries, a rapid change in the price of crude oil can have far-reaching financial consequences, with evidence on crude oil price crashes leading to slower economic activity and sudden rising in crude oil prices initiating substantial inflation (Ullah et al., 2020). 
+
+In crude oil futures trading, the objective function is to make the best decision (long/hold/short) futures at a certain time. Concluding about the optimal decision at a certain time and condition shows the need for a return predictability forecasting method. As empirical evidence of crude oil price being able to be forecasted started to show, many literatures have considered what influencing variables are available to help accurately predict it. Due to the properties of commodities, finance, and politics (X. Li et al., 2022), crude oil is deemed vulnerable to macroeconomic fluctuations, political risks and various uncertainties. Specifically, the influencing factors consist of aspects such as policy uncertainty (Y. Huang et al., 2023), the futures market (M. Liu \& Lee, 2021), and monetary and financial factors (Yin \& Yang, 2016). All of the mentioned factors exacerbate the nonlinearity, volatility and complexity of crude oil prices (\'Alvarez-D\'iaz, 2020).
+
+Both exogenous factors, such as the status of the global economy, conflicts, war, economic development, and political instabilities, and endogenous components of the oil market, such as consumption, inventory, and supply of oil, each have a unique role in influencing the trajectory of the price of crude oil (Z. Xu et al., 2023). It was found to be difficult to make predictions solely based on past prices due to characteristics that signifies non-linearity, uncertainty, and dynamics in these prices (Iram et al., 2020). Therefore, accurately forecasting the future price of crude oil is a challenge that requires incorporating adequate impact factors into the forecast model. In this work, return predictability of crude oil futures will be estimated indirectly with respect to the selected features.
+
+\subsection{Trading Techniques}
+
+Traders employ various analysis techniques to forecast market moves and evaluate patterns. Traders typically use one or a mix of these analysis techniques to suit their personally preferred trading style. Analyses in traditional trading are broadly categorized into two branches: fundamental analysis and technical analysis. The fundamental analysis approach consists of analyzing the impact of economic news that affects the market, using economic factors to estimate the intrinsic values of financial securities (Ta et al., 2018). 
+
+On the other hand, technical analysis is based on statistical, mathematical methods, and charts that depict the price movement of a market over a certain period. From literature on financial markets, technical analysts look for price patterns and market trends that they might exploit using well-esteemed algorithms such as moving averages (B. Li et al., 2015), moving average convergence divergence (MACD) (Anghel, 2015), Bollinger Bands (Dockery \& Todorov, 2023), relative strength index (RSI) (Gumparthi, 2017), Stochastic Oscillator (Venugopal et al., 2024), with all of them being based on OHLCV data (Open-High-Low-Close-Volume) (Du et al., 2023). This analysis aims to extract rather non-linear patterns which will be used in forming trading strategies from the analysis of the price series of financial securities, with the goal of capturing significant market movements and ignoring their random fluctuations. Each technical indicator gives insights mathematically to aspects important in trading such as momentum, oscillation, trend, volume, volatility, valuation, and many others, with the main task of predicting price movement which has been deemed critical in projecting the market (Dakalbab et al., 2024).
+
+\subsection{Trading Performance Metrics}
+
+Performance in trading is synonymous with gaining the maximum amount of profit while minimizing the risk taken with each trade, from both of those aspects practitioners and researchers have formed a few metrics to measure the performance of a portfolio: Sharpe ratio (Théate \& Ernst, 2020), Sortino ratio (Théate \& Ernst, 2020), Maximum drawdown (Théate \& Ernst, 2020), Rate-of-return (Y. Huang et al., 2024), and Cumulative return (Théate \& Ernst, 2020).
+
+\subsection{Reinforcement Learning Preliminaries}
+In maximizing the accumulated reward over time, the agent learns to select actions based on past experiences (exploitation) and/or by trying out new choices (exploration) (Singh et al., 2022). Exploration might lead to a better value than the current local optimum but is inherently time-consuming and computationally expensive as over-exploration might impair the convergence towards the optimal solution. An appropriate trade-off between exploration and exploitation is crucial to improve the agent's learning and optimization performance.
+
+The aspect in how optimal the way in which the agent's goal is being optimized is known as the optimality of algorithms (Singh et al., 2022). There are three models of optimality in MDP related to the types of tasks: finite horizon, discounted (infinite horizon), and average rewards (Singh et al., 2022). The agent's discounted sum of rewards can be defined as:
+\begin{equation}
+\begin{split}
+R_t^{\gamma} &= \sum_{k = 0}^{T-t} \gamma^k R_{t+k} \\
+&= R_t + \gamma R_{t+1} + \gamma^2 R_{t+2} + \cdots + \gamma^{T-t} R_T
+\end{split}
+\end{equation}
+where $T <  \in fty$ for episodic tasks, $T =  \in fty$ for continuing tasks, and $\gamma  \in  [0,1]$ is a discount factor for future rewards. $\gamma$ plays a crucial role in calculating future rewards, where the agent will only look at the present reward when $\gamma = 0$, whereas if $\gamma \approx 1$ then the agent account for long-term rewards as well. $R_t^{\gamma}$ is the sum of rewards at each step of an episode, with the goal is to find a policy $\pi^*$ that maximizes the expected return $E_{\pi}[R_t^{\gamma}]$. Value functions will be used to link the optimality criteria to policies, value function is an estimation of how good it is for the agent to be in a state (state value function, $V^{\pi}$) or to make a certain action when being in a certain state (action-value function, $Q^{\pi}$). The state value function $V^{\pi}(s)$ is the expected reward starting from a certain state $s$ while following the policy $\pi$ (Singh et al., 2022). It can be represented as:
+\begin{equation}
+\begin{split}
+V^{\pi}(s) &= E_{\pi}[R_t^{\gamma} | S_t = s] \\ 
+&= E_{\pi}\left[\sum_{k=0}^{T-t} \gamma^k R_{t+k} \Big| S_t = s\right]
+\end{split}
+\end{equation}
+
+The action-value function $Q^{\pi}(s,a)$ is the expected reward starting from state $s$, taking the action $a$, and following the policy $\pi$.
+\begin{equation}
+\begin{split}
+Q^{\pi}(s,a) &= E_{\pi}[R_t^{\gamma} | S_t = s, A_t = a] \\
+&= E_{\pi}\left[\sum_{k=0}^{T-t} \gamma^k R_{t+k} \Big| S_t = s, A_t = a\right]
+\end{split}
+\end{equation}
+
+\subsection{Deep Reinforcement Learning}
+
+\subsubsection{Double Deep Q Network (DDQN)}
+
+DDQN is a variant of the Deep Q Network (DQN) algorithm used in deep reinforcement learning, a DQN is a multi-layered neural network that for a given sate $s$ will output a vector of action values $Q(s, \cdot; \theta)$, where $\theta$ are the parameters of the network (van Hasselt et al., 2015). Two main components of the DQN algorithm as proposed by Mnih et al. (2015) are the use of a target network and experience replay, the target network with parameters $\theta^-$ is the same as the online network except its parameters are copied every $\tau$ steps from the online network, so that then $\theta_t^- = \theta^t$, and kept fixed on all other steps.
+\begin{equation}
+Y_t^{\text{DQN}} \equiv R_{t+1} + \gamma \max_{a} Q(S_{t+1}, a; \theta_t^-)
+\end{equation}
+
+For the experience replay, observed transitions will be stored for a certain period and sampled uniformly from the memory bank to update the network. Both the target network and the experience replay has been shown to dramatically improve the performance of the algorithm (van Hasselt et al., 2015). DDQN expands on the idea by learning two value functions through the process known as double q-learning:
+\begin{equation}
+\begin{split}
+Y_t^{\text{DoubleQ}} &= R_{t+1} + \gamma Q(S_{t+1}, \\
+&\arg\max_{a} Q(S_{t+1}, a; \theta_t); \theta_t')
+\end{split}
+\end{equation}
+where the selection of the action in the argmax is still due to the online weights $\theta_t$, but we use the second set of weight parameters $\theta_t'$ to fairly evaluate the value of the current greedy policy. The second set of weight parameters can be updated symmetrically by switching the roles of $\theta$ and $\theta'$. In DDQN, however, the weight parameters of the second network $\theta_t'$ are replaced with the weight parameters of the target network $\theta_t^-$ instead, with the target network updates being set on given time steps which will be periodically copied from the online network's weights.
+\begin{equation}
+\begin{split}
+Y_t^{\text{DoubleDQN}} &= R_{t+1} + \gamma Q(S_{t+1}, \\
+\arg\max_{a} Q(S_{t+1}, a; \theta_t); \theta_t^-)
+\end{split}
+\end{equation}
+
+\subsubsection{Advantage Actor-Critic (A2C)}
+
+The Actor-Critic (AC) framework combines the advantage of both strategy-based and value-based approaches: the policy function of the policy gradient will act as the actor that selects actions through a probability distribution as the environment undergoes continuous interaction, while the value function will act as a critic that evaluates the actor's performance and guiding the selection of the next action (Du et al., 2023). The A2C algorithm aims to reduce the variance of the strategy gradient by introducing a baseline function $B$ into the AC algorithm, achieved by using an advantage function. The gradient in the original state is formulated as:
+
+\begin{equation}
+\nabla_{\theta} J(\theta) = E_{\pi_{\theta}}[\nabla_{\theta} \log \pi_{\theta}(s,a) (Q^{\pi}(S,A) - B)]
+\end{equation}
+
+To satisfy the equal expectations condition, the baseline function $B$ is independent of the behavior $a$ and only related to state $s$, A2C uses the state value function $V(s)$ as the baseline $B(s)$, with the relative advantage of the current action $a$ compared with the average action value as $A(s,a) = Q(s,a) - V(s)$. The final gradient formula is obtained by substitution of the advantage function:
+\begin{equation}
+\nabla_{\theta} J(\theta) = E_{\pi_{\theta}}[\nabla_{\theta} \log \pi_{\theta}(s,a) A(s,a)]
+\end{equation}
+
+\subsubsection{Policy Proximal Optimization (PPO)}
+
+The PPO algorithm, unlike Q networks, defines the model parameters in the policy function (Du et al., 2023). The policy function is as follows:
+\begin{equation}
+\pi(a|s,\theta) = \Pr_{\theta}\{a_t = a | s_t = s, \theta_t = \theta\}
+\end{equation}
+
+The equation defines the probability that the model choses an action at time step $t$, at a state $s$, and parameter $\theta$. A better policy function which maximizes the payoff function will be obtained by updating the parameter vector $\theta_t$. A Generalized Advantage Estimation (GAE) function is used by PPO which performs a multi-step estimation of the objective function, then uses a combination of decay factors in order to keep the bias within a certain range. PPO presents a method to be more data-efficient and robust by including the clipping probability ratio, which represents the degree of substitution between the old and new policies. The ratio of probability between the new policy and the old policy is defined as:
+\begin{equation}
+r_t(\theta) = \frac{\pi_{\theta}(a_t | s_t)}{\pi_{\theta_{\text{old}}}(a_t | s_t)}
+\end{equation}
+
+The main objective function, achieved by combining the GAE function with the probability ratio is as follows:
+\begin{equation}
+\begin{split}
+L^{\text{CLIP}}(\theta) = E[\min(r_t(\theta) \hat{A}_t, \text{clip}(r_t(\theta), \\
+&1-\epsilon, 1+\epsilon) \hat{A}_t)]
+\end{split}
+\end{equation}
+with $r_t(\theta) \hat{A}_t$ being the normal policy gradient objective, $\hat{A}_t$ is the estimated objective function. The clipping function will be clipped in the case of excessive updating of the old and new policies, and the ratio is stabilized within the interval of $[1-\epsilon, 1+\epsilon]$, which ensures the training stability of the policy network.
+
+
+\section{Methodology}
+\label{sec:methodology}
+
+\subsection{Business Understanding}
+The business understanding stage represents a part of data mining where an analyst's creativity plays an important role, the problem analyst must be able to understand and form a business problem as one or more data science problems through a high understanding of the fundamentals to see a unique formulation (Provost \& Fawcett, 2013). Understanding the business context to be solved will be the basis for formulating the data, the preprocessing steps, and the model that is needed to solve data the problem effectively.
+
+\subsection{Data Understanding}
+Data is the basis of the solution to the problems that have been determined at the business understanding stage, in the data understanding stage the strengths and limitations of the data owned will be examined because there is not often data that is very suitable for the existing problem (Provost \& Fawcett, 2013). In this problem, a description has been given of each data column that will be the basis for data understanding. Exploratory data analysis will be done to understand the underlying distributions of the data, visualize movements of the data over time, and analyze correlations between attributes.
+
+\subsection{Data Preparation}
+The models to be built might require data with a different form than its natural form to optimize the learning process, some changes are needed to ensure the suitability of the form and manipulated to provide better results (Provost \& Fawcett, 2013). Data preparation is divided into three sequential stages: data cleaning, data transformation, and data division into train-test-validation sets. In the context of data, especially big data, data that has a dirty nature is often found. Dirty means inaccurate, inconsistent, and incomplete due to errors or inconsistencies in the data collection process (Ridzuan \& Wan Zainon, 2019). The data cleaning process can be in the form of removing or changing outlier values (Provost \& Fawcett, 2013). In addition to outlier values, data cleaning is also intended to handle data that is not relevant to the study, duplicate data, or data rows that have missing values. For time series data however, deleting specific data has consequences on leaving gaps between time steps which makes deletion not ideal.
+
+Before feature extraction, data preprocessing in the form of calculating logarithmic differences for OHLCV data is done to capture changes in data instead of its raw values (Du et al., 2023). Equation 35 shows the logarithmic difference between the price at time step i ($P_i$) and the price at time step j ($P_j$), with $R_i$ notating the simple return (difference) for both of those prices (Du et al., 2023).
+\begin{equation}
+r = \ln(P_i/P_j) = \ln(R_i + 1) \quad (33)
+\end{equation}
+Technical analysis of the raw price and volume data is also done to extract trends and patterns using economic methods (Z. Huang et al., 2023). To minimize effects due to outliers in the data, the robust scaling method is used to normalize the values by using the first, second, and third quartile of the data as the scaler for $x_i$.
+\begin{equation}
+x_{\text{scaled}} = (x_i - x_{\text{median}})/(x_{75} - x_{25}) \quad (34)
+\end{equation}
+
+
+\begin{figure*}[!htbp]
+\centering
+\includegraphics[width=0.7\textwidth]{images/method-1.pdf}
+\caption{Data Collection and Preparation Steps}
+\label{fig:data-preparation}
+\end{figure*}
+
+The transformed data will be split into train, test, and validation sets: the first 80\% data will be called as in-sample data that will be used for training and validation. This implies that the model will be trained on approximately 8 years' worth of data (10 November 2014 -- 8 November 2022), with the testing done on the out-of-sample 2 years' worth of data (9 November 2022 -- 7 November 2024 for testing).
+
+\subsection{Model Development}
+The model development phase begins with a detailed problem description, framing the problem to an MDP model, with an agent as the trader that will choose an action s from the action space S achieved by observing the environment. An environment that simulates real crude oil futures trading will be built, followed by the formulation of the reward functions for each agent based on the Sharpe ratio (risk agent), Mid-term returns (mid-term agent), and immediate returns (profit agent). For each of the reward functions, the following will be the criteria of the objectives for every agent:
+\begin{itemize}
+    \item Risk agent (Sharpe ratio reward function): With the main objective of the risk agent being maximizing risk aversion, the performance metric that is used for selecting the best model is the maximum draw-down, Sharpe ratio, and Sortino ratio.
+    \item Mid-term agent (Mid-term return reward function): With the main objective of the mid-term agent being maximizing profits done from trading, the performance metric that will is used for model selection is the Sharpe ratio and cumulative profit.
+    \item Profit agent (Immediate return reward function): Similar to the mid-term agent, the main objective of the profit agent is to maximize daily profits done from trading, the performance metric that will is used for model selection will also be Sharpe ratio and cumulative profit.
+\end{itemize}
+
+\subsection{Agent Training and Evaluation}
+All nine agents will be trained on the training set, validated on the validation set, and finally evaluated on the test set (Y. Huang et al., 2024). The algorithms will be trained on 30 episodes with each episode consisting of a three-month rolling window to ensure convergence, validation will be performed in a three-month rolling window manner as well (Du et al., 2023), with a replay memory size of 1000, and updating the target network every 10 steps of training (Y. Huang et al., 2024). The loss value that is being minimized in the learning process is the Smooth L1 Loss, mainly used in the context of robust parameter estimation (Khanzhina et al., 2021). 2 (two) metrics will be of interest in measuring the learning process of the agent, accumulated reward and loss value.
+
+Smooth L1 Loss will be calculated by using a squared term if the absolute element-wise error is a value that falls below the parameter beta, while returning the L1 term otherwise. The beta is set to the value of 1.0, following the default parameters of PyTorch.
+\begin{equation}
+l(x,y) = (0.5(x_n - y_n)^2)/\beta \quad \text{if} |x_n - y_n| < \beta
+\end{equation}
+\begin{equation}
+l(x,y) = |x_n - y_n| - 0.5\beta \quad \text{otherwise}
+\end{equation}
+\begin{equation}
+\text{Accumulated Reward for Agent m} = \sum_{t=0}^T R_{(m,t)}
+\end{equation}
+
+The accumulated reward and loss value will be calculated on the validation set of the data after every 100 steps of training to visualize and measure the effectiveness of the learning process. If the accumulated reward maintains a stable interval consecutively, without any sudden drops or rises, it is taken as an indication that the agent has reached convergence (Y. Huang et al., 2024).
+
+When designing the technicalities of model training and evaluation, given the MDP properties of the problem, there needs to be a proper way to deal with invalid actions. To deal with invalid actions, the logit-level invalid action masking is done to prevent the agent from choosing invalid actions even when its logit value is the highest by directly changing the logit values of the invalid actions to negative infinity, while logit values for valid actions remain the same (Hou et al., 2023).
+
+Model selection will be conducted after the evaluation process, from the total of nine agents (three different reward functions for each of the three different algorithms), the best performing algorithms for each reward function will be selected. From the three agents, one agent based on the previous three agents' performance are chosen using the same ensemble process to execute trades on more unseen data, the result of this single-agent will be notated as the result of the ensemble MDRL framework.
+
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Business Understanding}
+The instrument that is being transacted in crude oil futures trading is known as crude oil futures contracts. The contract covers an agreement between a supplier and a buyer to transfer the ownership of physical crude oil barrels at a certain date in the future. The properties of the crude oil futures contract are the contract beginning date, contract expiry date, and contract unit. The beginning date denotes the first date the contract becomes available to trade, the expiry date informs when the contract is set to become non-tradable (needs to be settled by cash or exchanged for physical products), and the contract unit settles how many units or barrels of crude oil futures are of value in the contract. Based on the International Commodity Exchange (ICE), crude oil futures can be traded in either contracts (1000 barrels) or mini contracts (100 barrels). Trades can be leveraged using margins, which are calculated by an in-house model from ICE based on parameters such as the scanning range, inter-month and strategy spread charges, and inter-commodity spread charges. For Bioma, using leverage is avoided to simulate a long-only trading system and mini contracts will be used.
+Making adjustments right before expiry dates is key in simulating a seamless and continuous contract, an assumption is used that states the end-of-month rollover is efficient. Contract expiry dates ranges from the 27th – 30th of every month, to anticipate this, on the 26th of every month a contract rollover will be executed by selling the contracts at the end of the 26th and buying new contracts at the end of the 27th. Based on ICE, there are three transaction fees for the Mini Brent Crude Futures (100 BBL) contract: 0.09 USD for futures contracts, 0.14 USD for exchanging to physical product, and 0.01 USD for cash settlements per side (position) per lot. Trading decisions will be made at the end-of-day, based on historical data the closing price will be used for trading decisions by the agents.
+
+\subsection{Data Understanding}
+The first step in data understanding is to collect the data that can answer the problems brought from the business understanding process. For the crude oil futures trading use case, two types of data will be collected: historical daily candlestick data for brent crude oil futures price and the historical daily geopolitical risk index from 10 November 2014 – 7 November 2024. Price data is extracted from Yahoo Finance through the yfinance library, with the product being the brent crude last day financial. The geopolitical risk index is collected in .xlsx format (Caldara, Iacoviello, 2022a).
+The GPR dataset contains the raw GPR index data, processed GPR index using moving averages, derivates of GPR based on whether the news contains an action or a threat, and the number of articles being analyzed. The daily GPR data is updated once every week on Mondays, this calls for mitigation when using it for deployment purposes. One strategy is to analyze the autocorrelation of GPR data, that shows the significancy of GPR from the past days when affecting the GPR of a certain day. Figure 2 shows the autocorrelation plot for GPR data, using the GPRD column as an approximate to overall geopolitical risk.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.4\textwidth]{images/results-1.pdf}
+\caption{Autocorrelation Plot for GPR Data}
+\label{fig:autocorrelation}
+\end{figure}
+
+\subsection{Data Preparation}
+\subsubsection{Data Cleaning}
+To make sure that the data is fed to the agent in its truest form, the data cleaning process is conducted to handle missing values and duplicate values for both the OHLCV and GPR data. Duplicate values will be handled by deletion of duplicate data, leaving one unique row for each date. The missing values which have a numeric data type will be handled by taking the average of the row right before and after the missing value, this is to create a smoothening effect for time series data such as OHLCV and GPR. Missing values for String data, however, will be handled by deletion.
+
+\subsubsection{Data Transformation}
+Data transformations will be done towards cleaned data: GPR data are transformed into log-differences to capture the daily movement of geopolitical risk, the log-differences of OHLCV data has also been created along with technical analysis of the data. The resulting data was scaled using robust scaling to ensure quality in the learning process.
+Technical analysis was conducted using the pandas-ta library: the exponential moving average (EMA) and the relative strength index (RSI) uses the window length of 10 days to capture mid-term trends and price volatility, bollinger bands uses the length of 20 days to capture long-term trends and signals, lastly stochastic uses the default parameter of window length 14 for k and 3 for d.
+Each column has a range that varies, resulting in potential skew for the learning process of the agents. Robust scaling was done for all columns using the scikit-learn library. The result of robust scaling is the final transformed data which will be split into train, test, and validation splits.
+
+\subsubsection{Data Splitting}
+Data splitting is done to separate the in-sample data and the out-of-sample data, with the proportion of 80\% - 20\%. Since the data are in time series, the split can not be done randomly and instead a sequential split is mandatory. The first 80\% of data will be used for training, the next 10\% will be used for validation, and the last 10\% of the data will be used for testing. With this, it ensures that the test set has never been seen by the model to make sure overfitting or data leakage does not happen. The reinforcement learning environment will calculate profit and loss using the original closing price and not the scaled closing price, so data splitting will be done towards the data prior to robust scaling and after.
+
+\subsection{Model Development}
+\subsubsection{Markov Decision Process Model}
+The agent will take into account observations on the trading environment: technical analysis, fundamental analysis, historical prices, and current holdings to take the actions that are defined. For each time state (period), the algorithm will keep track of metrics related to the account position of the user, the account analysis state.
+Account Analysis State (AAS):
+	$b_t \in R_+$: The current available balance of the trading account.
+	$h_t \in Z_+$: The number of lots of Brent crude oil futures currently held in the account.
+The raw state space will consist of four information parts with a total of 17 dimensions to present the Brent crude oil futures trading environment. The components inside the state space are defined as follows:
+$op_t,hp_t,lp_t,cp_t,vol_t \in R_+$: Represents the OHLCV data of Brent crude oil futures for day t. Including the opening price, highest price, lowest price, closing price, and the trading volume for trading day t, respectively.
+Technical Analysis State (TAS):
+	$ema_t \in R_+$: Exponential moving average of the closing price.
+	$ubb_t,mbb_t,lbb_t   \in R$: The upper, middle, and lower value of the Bollinger bands technical indicator.
+	$rsi_t \in R$: The relative strength index, comparing the magnitudes of recent gains and losses to identify overbought and oversold conditions.
+	$sok_t,sod_t \in R$: Values for the k and d of the stochastic oscillator technical indicator.
+Fundamental Analysis State (FAS):
+	$gpr_t \in R$: Geopolitical risk index, a measure of adverse geopolitical events based on a tally of newspaper articles covering geopolitical tensions.
+The approach that will be used in modeling the reinforcement learning algorithm is the model-free approach, this approach assumes that the probability transition is unknown, and the agent will form its own understanding of the environment through experience. Temporal feature extraction using TimesNet is done by processing 10 days of data (today and the previous 9 days), meaning all of the aforementioned variables will be fed in batches of 10 for every prediction being made.
+
+\subsubsection{Deep Reinforcement Learning Model}
+Three multi-agent deep reinforcement learning (MDRL) trading agents will be formulated, trained, and compared to each other along with Buy-and-Hold as the baseline strategy. Two actor-critic model will be used which are A2C and PPO (Du et al., 2023), along with one value-based model in DDQN (Y. Huang et al., 2024). The three models will all adopt the hierarchical multi-agent deep reinforcement learning framework (Y. Huang et al., 2024) creating the models: multi-agent A2C (MAA2C), multi-agent PPO (MAPPO), and multi-agent DDQN (MADDQN). Each multi-agent model comprises of two sub-agents with a reward function based on Sharpe ratio and mid-term returns, respectively, and a final agent with a reward function based on immediate returns to make decisions on a hierarchical manner using knowledge from the sub-agents’ outputs as well as its own. Figure 3 shows the overview of the hierarchical multi-agent deep reinforcement learning architecture.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.5\textwidth]{images/results-2.pdf}
+\caption{Overview of Hierarchical Multi-agent Deep Reinforcement Learning}
+\label{fig:hierarchical-mdrl}
+\end{figure}
+
+MADDQN, MAA2C, and MAPPO will solve the MDP problem using a discrete action space. Action a will indicate the allowed trading actions for crude oil futures trading: buying, selling, and holding which results in an increase, decrease, and no change in the account’s share of holdings h, respectively (Du et al., 2023). The action is the trading signal that the agent will take in each state, with respect to the current available balance fund and the quantity of current holdings. The discrete action space contains the actions {-1, -0.5, 0, 0.5, 1}, with -1 indicating selling the maximum amount of lots held and 1 indicating buying the maximum number of lots possible subject to the current available balance. Said discrete action space was chosen to balance stability in learning and flexibility in the agent’s decision-making.
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.5\textwidth]{images/results-4.pdf}
+\caption{MDRL TimesNet Backbone Architecture}
+\label{fig:timesnet-backbone}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.5\textwidth]{images/results-5.pdf}
+\caption{MDRL Model Head Architecture}
+\label{fig:model-head}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.5\textwidth]{images/results-6.pdf}
+\caption{MDRL Final Agent Architecture}
+\label{fig:final-agent}
+\end{figure}
+
+Figure~\ref{fig:timesnet-backbone} shows the backbone architecture based on TimesNet for each agent where the observation passes through an encoding block which applies positional encoding, the output is then fed to three residually connected TimesBlock where FFT is performed to fold the data into 3-D and then fed into the MobileNetV3 vision backbone for feature extraction. Figure~\ref{fig:model-head} shows the model head architecture for both the value-based model and the actor-critic model. Finally, Figure~\ref{fig:final-agent} visualizes the architecture for the final agent, receiving both outputs from the risk agent and the mid-term agent as observations towards its actions on each time step.
+
+The continuous action space action is within the interval [-1,1] with -1 meaning that the agent will sell the maximum number of futures possible subject to the amount of futures held at the account $h_t$ (Du et al., 2023). While 1 means that the agent will buy the maximum number of futures possible subject to $h_{max}$ and amount of available balance $b_t$ (Du et al., 2023). For all experiments, the initial investment for crude oil futures trading is \$100,000, with a transaction fee of 2.5\% of the transaction, with $h_{max}$ 2 lots (200 barrels) of Brent Futures.
+
+
+\begin{table}[h]
+\centering
+\caption{Reward Functions for MDRL}
+\vspace{+0.3cm}
+\label{tab:reward_functions}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{lll}
+\hline
+\vspace{+0.1cm}
+No. & Function & Formula \\
+\vspace{+0.1cm}
+\vspace{+0.1cm}
+1. & Sharpe-ratio & $POS_t \cdot \frac{\mathbb{E}[R_t^n]}{\sqrt{\text{Var}[R_t^n]}}$ \\
+\vspace{+0.1cm}
+\vspace{+0.1cm}
+2. & Mid-term returns & $POS_t \cdot \frac{cp_{(t+n)} - cp_t}{cp_t} \cdot 100$ \\
+\vspace{+0.1cm}
+\vspace{+0.1cm}
+3. & Profit & $POS_t \cdot \frac{cp_{(t+1)} - cp_t}{cp_t} \cdot 100$ \\
+\vspace{+0.1cm}
+\end{tabular}
+\end{table}
+
+With $R_t^n=[(p_(t+1)-p_t)/p_t ,(p_(t+2)-p_t)/p_t   ,\ldots,(p_(t+n)-p_t)/p_t ]$ represents the rate of returns for the next n days starting from the day t, $POS_t$ denotes the position of the agent for day t with $POS_t=a_t$, $cp_t$ as the closing price of day t, and n represents the number of days in the future. If the agent decides on an action that is not possible, i.e. sell 200 contracts but currently only holds 100, the action on the simulation will be turned into holding but the reward calculation still holds true as if the agent is selling 200 contracts. This design is based on making sure the agent is always ideally aligned with the reward function, but the simulation of the real trading action is also preserved.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.4\textwidth]{images/results-7.pdf}
+\caption{Pseudocode for MADDQN Agents}
+\label{fig:pseudocode-maddqn}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.4\textwidth]{images/results-8.pdf}
+\caption{Pseudocode for MAA2C Agents}
+\label{fig:pseudocode-maa2c}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.4\textwidth]{images/results-9.pdf}
+\caption{Pseudocode for MAPPO Agents}
+\label{fig:pseudocode-mappo}
+\end{figure}
+
+\subsection{Agent Training and Evaluation}
+\subsubsection{Model Training}
+Nine agents were trained on the dataset: combination of three reward functions (immediate profit, midterm profit, and Sharpe ratio) and three deep reinforcement learning algorithms (DDQN, A2C, and PPO). For every algorithm, each agent with a midterm profit or Sharpe ratio reward function will be served as a single-agent deep reinforcement learning, while agents with the immediate profit reward function will receive outputs from the other two agents as inputs and be served as hierarchical multi-agent deep reinforcement learning. To increase efficiency in the training process, all six of the single-agent models were trained in parallel, while the three immediate profit agents were trained right after the other two agents had finished training. The final agent for each algorithm used the already trained sub-agents of their respective algorithms, the sub-agents was set to not do backpropagation as the goal is to provide inputs as “feature extractions” for the final agent. Figure \ref{fig:pseudocode-maddqn} represents the pseudocode used in training DDQN agents, Figure \ref{fig:pseudocode-maa2c} for the A2C agents, and Figure \ref{fig:pseudocode-mappo} for the PPO Agents.
+
+
+Training is done towards the preprocessed data ranging from 10 November 2014 to 11 November 2022, for each step 10 days worth of data was fed to the agent which will be turned into an output of an action being done.
+For each step, the reward from the action is logged and added to the summation of their previous actions. The accumulated rewards overtime of all the agents for the specific reward function is shown on Figure~\ref{fig:pseudocode-maddqn}, Figure~\ref{fig:pseudocode-maa2c}, and Figure~\ref{fig:pseudocode-mappo} for the midterm profit, Sharpe ratio, and immediate profit reward function, respectively.
+The hyperparameters can be seen in Appendix A, B, C.
+
+\subsubsection{Agent Evaluation}
+The evaluation process consists of logging the accumulated future rewards for each agent towards the validation set. The agents were trained on a growing rolling window with the window size of 2 years, meaning the validation process will be done after every 2 years towards the validation set. For the validation process, the agents chose the best action based on its policy in a deterministic manner meaning the agent chooses the action with the highest state-value function for DDQN or probability for A2C and PPO. The learning step is also disabled towards the validation data set, ranging from 14 November 2022 – 13 November 2023, ensuring no data leakage occurs.
+For inference using MADDQN, the epsilon value was set to 0, ensuring decisions were made deterministically by nullifying any probability for exploration. Actions were made by calculating the state-action value for each action, selecting the action that has the highest state-action value, similarly to the training process. Both MAA2C and MAPPO used multinomial sampling to generate actions when training, for the inference process however, the action with the highest probability based on the output of the actor network will be chosen. Figure~\ref{fig:accumulated-rewards-sharpe-ratio} shows the accumulated rewards of the Sharpe ratio agents on the validation set, Figure~\ref{fig:accumulated-rewards-midterm} for the midterm agents, and Figure~\ref{fig:accumulated-rewards-immediate} for the immediate agents.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.4\textwidth]{images/results-10.pdf}
+\caption{Accumulated Rewards for Sharpe Ratio Agents on Validation Set}
+\label{fig:accumulated-rewards-sharpe-ratio}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.4\textwidth]{images/results-11.pdf}
+\caption{Accumulated Rewards for Midterm Agents on Validation Set}
+\label{fig:accumulated-rewards-midterm}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.4\textwidth]{images/results-12.pdf}
+\caption{Accumulated Rewards for Immediate Agents on Validation Set}
+\label{fig:accumulated-rewards-immediate}
+\end{figure}
+
+\subsubsection{Model Selection}
+The model selection is done through selecting the agent with the investment returns on the validation set, this decision is based on the main objective of trading itself being maximizing profit. For each reward function, the agent with the highest investment return on the validation set will be selected for deployment. Figure \ref{fig:accumulated-rewards-sharpe-ratio} shows the investment returns of the Sharpe ratio agents on the validation set, Figure \ref{fig:accumulated-rewards-midterm} for the midterm agents, and Figure \ref{fig:accumulated-rewards-immediate} for the immediate agents.
+Based on each figure, the agent with the most profit in the end of the validation period was selected:
+1.	DDQN for the Sharpe reward function with the end asset value of \$108,891.1 towards the validation set.
+2.	A2C for the midterm reward function with the end asset value of \$118,767.8 towards the validation set.
+3.	A2C for the immediate reward function with the end asset value of \$112,495.4 towards the validation set.
+
+\subsubsection{Model Deployment}
+The chosen models based accumulated rewards for the validation set were deployed on the test set, in order to give a clear and accurate simulation towards the actual profitability performance for each agent. Different than the previous steps, the model deployment will solely focus with the goal of profit generation meaning only the asset values are logged for model evaluation. The model is deployed with the span of 1 year ranging from 10 November 2023 - 7 November 2024 trading using the closing price of each day.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.4\textwidth]{images/results-13.pdf}
+\caption{Accumulated Returns for the 1-Year Deployment on the Test Set}
+\label{fig:accumulated-returns-deployment}
+\end{figure}
+
+Figure \ref{fig:accumulated-returns-deployment} visualizes the accumulated returns for the 1-year deployment, on the test set, for the best-performing agents based on the validation set. The movement of asset value remains volatile, similar to the actual price movement of crude oil futures. A2C immediate, the hierarchical multi-agent reinforcement learning with the immediate profit reward function, made the least profit when riding a bullish trend and did not respond well to a sudden bearish trend. DDQN Sharpe which was trained using the Sharpe ratio reward function had the second-highest accumulated return value, showing a more profitable and safer investment strategy than A2C immediate. A2C midterm produced significantly more return in the 1-year period compared to the other agents, responding very well to market volatility and sudden bearish trends often mitigating it beforehand.
+
+
+
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{Baseline Trading Strategies Comparison Analysis}
+
+One baseline trading strategy were used to compare it with traditional trading methods. Buy-and-hold is a strategy where an investor would spend all of their initial balance on the first day of trading, holding the futures as an asset which will not be sold until a certain time in the long future.
+
+\begin{table*}[h]
+\centering
+\caption{Trading Strategies Comparison}
+\label{tab:trading_comparison}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Algorithm & Return & MDD & Sharpe Ratio & Sortino Ratio \\
+\midrule
+Buy-and-hold & -8.306\% & -24.108\% & -0.277 & -0.379 \\
+DDQN Sharpe & -2.425\% & -22.793\% & -0.105 & -0.157 \\
+A2C Midterm & 13.031\% & -14.366\% & 0.554 & 0.795 \\
+A2C Immediate & -7.080\% & -20.971\% & -0.589 & -0.740 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+The baseline model performed as expected, with buy-and-hold having the worst maximum drawdown and the second least return. Crude oil price is deemed significantly more stationary than stock data for instance, which clearly favor and utilize trend as the main source of profit. All reinforcement learning algorithms outperform the baseline strategy in terms of investment return. DDQN Sharpe was the second-best algorithm for three out of the four metrics: return, Sharpe ratio, and Sortino ratio, showing that the agent has formed a consistent strategy for its trades.
+The A2C algorithm trained with the midterm reward function, the result of the ensemble MDRL framework, massively outperformed every other strategy for all four metrics. It produced the only positive return with the value of 13.031\% over the 1-year period, creating real profits on an asset that is stationary and has experienced -8.306\% drop in value on the year. The Sharpe ratio and Sortino ratio is also on the positive range and approaching the value of 1, indicating a great risk-aversion level of the agent which maximizes profit while being able to avoid riskier trades. The same sentiment is also proven by its maximum drawdown value being the best, able to avoid ~10\% drawdown from the buy-and-hold strategy.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.4\textwidth]{images/discussion-1.pdf}
+\caption{DDQN Sharpe Trading Decisions}
+\label{fig:ddqn-sharpe-decision}
+\end{figure}	 
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.4\textwidth]{images/discussion-2.pdf}
+\caption{A2C Midterm Trading Decisions}
+\label{fig:a2c-midterm-decision}
+\end{figure}
+
+ 
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.4\textwidth]{images/discussion-3.pdf}
+\caption{A2C Immediate Trading Decisions}
+\label{fig:a2c-immediate-decision}
+\end{figure}
+
+\subsection{Agent Decisions Analysis}
+Based on Figure \ref{fig:accumulated-returns-deployment}, the three best agents are DDQN Sharpe, A2C Midterm, and A2C Immediate. The plot shows different values overtime for the agents’ assets, each agent has a different trading style which consequently generated different rate of returns. An analysis towards the decisions for each of the best-performing agent for each reward function is necessary in identifying the different behaviors. The plot will include a line visualizing the price movement at a certain date, if an agent signals to buy an asset it shows as a green triangle facing upwards, while a sell signal is shown buy a red triangle facing downwards. The last 48 trading days from the test set is selected for analysis, based on the different asset value movements for each agent shown in Figure \ref{fig:accumulated-returns-deployment}. Figure \ref{fig:ddqn-sharpe-decision} shows the trading decisions made by DDQN Sharpe agent, Figure \ref{fig:a2c-midterm-decision} plots the decisions made by A2C Midterm agent, and Figure \ref{fig:a2c-immediate-decision} for the A2C Immediate agent.  
+ 
+All three of the agents outputs a buy signal majority of the time, with DDQN Sharpe having a policy that really favors buying the asset. However, there are a few time steps where the agents output a different action. The A2C Midterm agent successfully identifies the price movement happening in t = 5, selling the asset when the price reaches its highest value, while A2C Immediate decides to sell at t = 6 instead. In line with the immediate profit reward function, the A2C Immediate is significantly more active in outputting selling actions, outputting 3 sell signals on a 6 day stretch from time step 20 – 25 with a successful prediction of each price drop by selling when the price is about to fall. Although making successful sell predictions, this also means the A2C Immediate experiences significantly more cuts because of transaction fee which might be the reason why its return is less than the other two agents. Lastly, the A2C Midterm successfully predicted the fall of the price at t = 38, avoiding huge losses that the other two agents did not identify.
+
+\subsection{Managerial Implications Analysis}
+The proposed framework consists of a near end-to-end process for developing intelligent trading agents based on deep reinforcement learning, inherently this framework needs resource management to maintain efficiency in balancing minimum energy usage and increasing model performance. A load balancing system needs to be developed and implemented if we were to deploy continuous training for the existing agents, as well as continuous integration and continuous deployment (CI/CD) of the selected agents. Financial costs can be cut by scheduling the training process only when a batch of new data has been collected, the batch can be of various sizes determined by further investigating the magnitude data quantity has in making a more relevant model. To anticipate data or model drift, an indicator based on the buy-and-hold price movement is proposed as follows:
+\begin{enumerate}
+\item Track the accumulated return of the buy-and-hold strategy for a set amount of time, i.e. 21 business days (The last 1-month).
+\item If the deployed intelligent agent produces less accumulated return than buy-and-hold, decide to retrain the agent including new data.
+\item Else, continue to use the deployed agent while keeping track of the accumulated returns.
+\end{enumerate}
+The A2C Midterm shows great potential in creating profits, pushing it to be an agent that is worth implementing in real world crude oil futures trading scenario. Due to the black-box nature of the proposed algorithms, from TimesNet and deep learning architectures inside of the model, it is difficult to fully identify why the agent would take certain positions on certain times.
+
+\section{Conclusions}
+\label{sec:conclusions}
+Developing the correct logic for the crude oil futures trading environment needs an accurate understanding of the business, an in-depth analysis on crude oil futures trading concluded on using the Micro Brent Futures International Commodity Exchange as the asset that will be traded for its 100 barrels lot size and Singapore-based trades.
+Model evaluation was done for all agents continued with selecting agents with the highest validation reward for each reward function: DDQN for the Sharpe reward function with the end asset value of \$108,891.1 towards the validation set; A2C for the midterm reward function with the end asset value of \$118,767.8 towards the validation set; A2C for the immediate reward function with the end asset value of \$112,495.4 towards the validation set.
+DDQN Sharpe, A2C Midterm, and A2C Immediate were deployed on the test set along with Buy-and-Hold as the baseline strategy. All reinforcement learning algorithms outperform the baseline strategy in terms of investment return. DDQN Sharpe was the second-best algorithm for return, Sharpe ratio, and Sortino ratio, showing that the agent has formed a consistent strategy for its trades. A2C Midterm, the result of the ensemble Multi-agent Deep Reinforcement Learning framework, massively outperformed every other strategy for all four metrics. It successfully produced a positive return with the value of 13.031\% over the 1-year period, creating real profits on an asset that is stationary and has experienced -8.306\% drop in value on the year. The Sharpe ratio and Sortino ratio is also on the positive range and approaching the value of 1, indicating a great risk-aversion level of the agent which maximizes profit while being able to avoid riskier trades. The same sentiment is also proven by its maximum drawdown value being the best, able to avoid ~10\% drawdown from the buy-and-hold strategy. While A2C Immediate performed well on the validation set, it performed the worst on the test set out of the three agents, this signifies a deal of overfitting towards the validation set.
+
+
+%% The Appendices part is started with the command \appendix;
+%% appendix sections are then done as normal sections
+
+\appendix
+\section{Example Appendix Section}
+\label{app:hyperparameters}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.4\textwidth]{images/appendix-a.pdf}
+\caption{Hyperparameters for MADDQN}
+\label{fig:appendix-a}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.4\textwidth]{images/appendix-b.pdf}
+\caption{Hyperparameters for MAA2C}
+\label{fig:appendix-b}
+\end{figure}
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.4\textwidth]{images/appendix-c.pdf}
+\caption{Hyperparameters for MAPPO}
+\label{fig:appendix-c}
+\end{figure}
+
+
+\section{Author contributions}
+\label{sec:contributions}
+
+For transparency, we require corresponding authors to provide co-author contributions to the manuscript using the relevant CRediT roles. The CRediT taxonomy includes 14 different roles describing each contributor's specific contribution to the scholarly output. The roles are: Conceptualization; Data curation; Formal analysis; Funding acquisition; Investigation; Methodology; Project administration; Resources; Software; Supervision; Validation; Visualization; Writing - original draft; and Writing - review \& editing. Note that not all roles may apply to every manuscript, and authors may have contributed through multiple roles. More details and an example.
+
+\section{Acknowledgements}
+\label{sec:acknowledgements}
+
+Collate acknowledgements in a separate section at the end of the article before the references and do not, therefore, include them on the title page, as a footnote to the title or otherwise. List here those individuals who provided help during the research (e.g., providing language help, writing assistance or proof reading the article, etc.).
+
+%% For citations use:
+%%       \citet{<label>} ==> Lamport [21]
+%%       \citep{<label>} ==> [21]
+%%
+Example citation, See \citet{lamport94}.
+
+%% If you have bib database file and want bibtex to generate the
+%% bibitems, please use
+%%
+%%  \bibliographystyle{elsarticle-num-names}
+%%  \bibliography{<your bibdatabase>}
+
+%% else use the following coding to input the bibitems directly in the
+%% TeX file.
+
+%% Refer following link for more details about bibliography and citations.
+%% https://en.wikibooks.org/wiki/LaTeX/Bibliography_Management
+
+\begin{thebibliography}{00}
+
+%% For authoryear reference style
+%% \bibitem[Author(year)]{label}
+%% Text of bibliographic item
+
+\bibitem[Lamport(1994)]{lamport94}
+  Leslie Lamport,
+  \textit{\LaTeX: a document preparation system},
+  Addison Wesley, Massachusetts,
+  2nd edition,
+  1994.
+
+\end{thebibliography}
+\end{document}
+
+\endinput
+%%
+%% End of file `elsarticle-template-num-names.tex'.
